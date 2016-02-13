@@ -23,6 +23,8 @@ In order to get up and running with Project Unity, you need to follow these step
 3. Install [Homebrew](http://brew.sh) if you don't have it already.  If you do have Homebrew, run `brew update`.
 4. Install [postgreSQL](http://www.postgresql.org) by doing: ` brew install postgresql`
 5. Create the postgres user: `/usr/local/Cellar/postgresql/9.5.0/bin/createuser -s postgres`
+6. Start postgres: `postgres -D /usr/local/var/postgres` 
+**NOTE TO REVIEWERS** This last step starts it manually - perhaps it's better to have it always run on startup?  Can y ou add instructions to do so if desired?
 
 ***
 ### GitHub
