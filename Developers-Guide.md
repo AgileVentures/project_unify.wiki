@@ -62,30 +62,51 @@ In order to get up and running with Project Unity, you need to follow these step
 
 ***
 ### GitHub
-To begin with, you should fork the repo under your own username and then create a branch called "develop" from that.
+To begin with, you should fork the repo under your own username.
 This is your own repo where you will push code you work on (unless you create additional feature branches off of this)
 Once your chosen development environment is prepared, you will need to get the repo to your machine as follows:
 
 1. `git clone git@github.com:<yourusername>/project_unify.git`
 2. Add an upstream remote to the main Unify repo from the repository directory: 
 
-   `git remote add upstream https://github.com/AgileVentures/project_unify` 
+  ```shell
+  $ git remote add upstream https://github.com/AgileVentures/project_unify
+  ```
+  for when you want to pull in code from there.
 
-   for when you want to pull in code from there.
 3. Switch to the develop branch: 
-   `git branch develop`
-4. Pull the code down from the remote repo: 
-   `git pull origin develop`
-5. It is always good practise to ensure you have the latest code from the main repo's develop branch incase your own is not up to date, so:
-   `git pull upstream develop`
-6. Now install all the gems:
-   `bundle install --without production`
-7. Set up the database:
+  
+  ```shell
+  $ git checkout develop
+  ```
+
+4. It is always good practise to ensure you have the latest code from the main repo's develop branch incase your own is not up to date, so:
+
+  ```shell
+  $ git pull upstream develop
+  ```
+
+5. Now install all the gems:
+
+  ```shell
+  $ bundle install --without production
+  ```
+
+6. Set up the database:
     1. `bundle exec rake db:create`
     2. `bundle exec rake db:migrate`
     3. `bundle exec rake db:seed`
-8. Make sure all the unit tests are passing:
-   `bundle exec rake spec`
-9. Make sure all the accpetance tests are passing:
-   `bundle exec rake cucumber`
-10. Go code!
+
+7. Make sure all the unit tests are passing:
+
+  ```shell
+  $ bundle exec rake spec
+  ```
+
+8. Make sure all the acceptance tests are passing:
+
+  ```shell
+  $ bundle exec rake cucumber
+  ```
+
+9. Go code!
