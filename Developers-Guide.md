@@ -19,10 +19,44 @@ In order to get up and running with Project Unity, you need to follow these step
 
 #### Setup on OSX
 1. Install [RVM](https://rvm.io/).
+
+  ```shell
+  $ gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
+  $ curl -L https://get.rvm.io | bash -s stable --auto-dotfiles --autolibs=enable --ruby
+  ```
+  
+  Once the installation is complete you need to load `rvm` for your current session. 
+
+  ```shell
+  $ source ~/.rvm/scripts/rvm
+  ```
+
 2. Install [Ruby 2.3.0](https://rvm.io/rubies/installing).
-3. Install [Homebrew](http://brew.sh) if you don't have it already.  If you do have Homebrew, run `brew update`.
-4. Install [postgreSQL](http://www.postgresql.org) by doing: ` brew install postgresql`
-5. Create the postgres user: `/usr/local/Cellar/postgresql/9.5.0/bin/createuser -s postgres`
+
+  ```shell
+  $ rvm install 2.3.0
+  ```
+  
+3. Install [Homebrew](http://brew.sh) if you don't have it already.  
+
+  ```shell
+  $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+  ```
+  
+  If you do have Homebrew, run `brew update`.
+
+4. Install [postgreSQL](http://www.postgresql.org).
+ 
+  ```shell
+  $ brew install postgresql
+  ```
+
+5. Create the `postgres` user.
+
+  ```shell
+  $ createuser -s postgres
+  ```
+
 6. Start postgres: `postgres -D /usr/local/var/postgres` 
 **NOTE TO REVIEWERS** This last step starts it manually - perhaps it's better to have it always run on startup?  Can y ou add instructions to do so if desired?
 
