@@ -48,17 +48,29 @@ In order to get up and running with Project Unity, you need to follow these step
 4. Install [postgreSQL](http://www.postgresql.org).
  
   ```shell
-  $ brew install postgresql
+  $ brew install postgres
+  ```
+  
+  To verify the installation run the following
+  
+  ```shell
+  $ psql -V
+  ```
+  You should get an output similar to `psql (PostgreSQL) 9.5.0`
+
+  Start `Postgres`
+
+  ```shell
+  $ mkdir -p ~/Library/LaunchAgents
+  $ cp /usr/local/Cellar/postgresql/9.5.0/homebrew.mxcl.postgresql.plist ~/Library/LaunchAgents/
+  $ launchctl load -w ~/Library/LaunchAgents/homebrew.mxcl.postgresql.plist
   ```
 
-5. Create the `postgres` user.
+  Create the `postgres` user.
 
   ```shell
   $ createuser -s postgres
   ```
-
-6. Start postgres: `postgres -D /usr/local/var/postgres` 
-**NOTE TO REVIEWERS** This last step starts it manually - perhaps it's better to have it always run on startup?  Can y ou add instructions to do so if desired?
 
 ***
 ### GitHub
