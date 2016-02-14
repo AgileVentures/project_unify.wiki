@@ -36,8 +36,20 @@ In order to get up and running with Project Unity, you need to follow these step
   ```shell
   $ rvm install 2.3.0
   ```
+
+  Select ruby version
   
-3. Install [Homebrew](http://brew.sh) if you don't have it already.  
+  ```shell
+  $ rvm use 2.3.0
+  ```
+
+3. Install [Bundler](http://bundler.io)
+
+  ```shell
+  $ gem install bundler
+  ```
+
+4. Install [Homebrew](http://brew.sh) if you don't have it already.  
 
   ```shell
   $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
@@ -45,7 +57,7 @@ In order to get up and running with Project Unity, you need to follow these step
   
   If you do have Homebrew, run `brew update`.
 
-4. Install [postgreSQL](http://www.postgresql.org).
+5. Install [postgreSQL](http://www.postgresql.org).
  
   ```shell
   $ brew install postgres
