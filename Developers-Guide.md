@@ -46,6 +46,16 @@ You should have forked the repo under your own username in Git.
     3. `sudo /etc/init.d/postgresql restart`
     4. Edit config/database.yml to add `template: template0` to the "default: &default" section, to get rid of a character set error
 
+4. redis is also already installed in c9, you just have to start it:
+`sudo service redis-server start`
+
+5. (optional) to start redis and postgres automatically, you have to edit your `.profile`
+   1. `cd ~`
+   2. `nano .profile`
+   3. add lines: `sudo service postgresql start` and `sudo service redis-server start`
+   4. Exit & Save
+
+
 #### Setup on OSX
 1. Install [RVM](https://rvm.io/).
 
@@ -112,6 +122,17 @@ You should have forked the repo under your own username in Git.
   ```shell
   $ createuser -s postgres
   ```
+6. Install Redis
+  ```shell
+  $ brew install redis
+  $ brew tap homebrew/services
+  ```
+
+   Start Redis
+ ```shell
+  $ brew services start redis
+ ```
+
 
 ***
 ### GitHub
